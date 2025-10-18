@@ -1,0 +1,621 @@
+/*@ATTRIBUTE@block_name@Mover Fantasma al _@*/
+procedure MoverFantasmaAl_(dirección) {
+  AuxMoverFantasmaAl_(dirección)
+}
+
+/*@ATTRIBUTE@block_name@conviene mover al _@*/
+function convieneMoverAl_(dirección) {
+  return (auxConvieneMoverAl_(dirección))
+}
+
+/*@ATTRIBUTE@block_name@se terminó el juego@*/
+function seTerminóElJuego() {
+  return (auxEsGameOver())
+}
+
+// ************************************************ //
+// ****************** AUXILIARES ****************** //
+// ************************************************ //
+
+/********************************************/
+// MOVIMIENTOS DE PERSONAJES
+/********************************************/
+
+procedure AuxAvanzarFantasmaAl_(dirección) {
+    AuxIrAFantasma()
+    AuxMoverFantasmaAl_(dirección)
+}
+
+procedure AuxGirarPacmanAl_(dirección) {
+    AuxIrAPacman()
+    AuxApuntarPacmanAl_(dirección)
+}
+
+procedure AuxMoverPacmanDondeApunta() {
+    AuxIrAPacman()
+    if (not auxHayParedAl_(auxDirecciónALaQueApuntaPacman())) {
+        AuxMoverPacmanAl_(auxDirecciónALaQueApuntaPacman())
+    }
+}
+
+procedure AuxApuntarPacmanAl_(dirección) {
+    AuxAssert(auxHayPacman(), "No estoy sobre Pac-Man")
+    AuxSacarTodasLasDeColor_(auxColorPacman())
+    AuxPoner_DeColor_(auxCodigoParaDirección_(dirección), auxColorPacman())
+}
+
+procedure AuxMoverPacmanAl_(dirección) {
+  AuxAssert(auxHayPacman(), "No estoy sobre Pac-Man")
+  AuxAssert(not auxHayParedAl_(dirección), "No se puede mover allí, hay pared hacia esa dirección")
+  AuxSacarTodasLasDeColor_(auxColorPacman())
+  Mover(dirección)
+  if (auxHayCoco()) {
+    AuxComerCoco()
+  }
+  AuxPoner_DeColor_(auxCodigoParaDirección_(dirección), auxColorPacman())
+  AuxActuarAntePosibleFin()
+}
+
+procedure AuxMoverFantasmaAl_(dirección) {
+  AuxAssert(auxHayFantasma(), "No estoy sobre el fantasma")
+  AuxAssert(not auxHayParedAl_(dirección), "No se puede mover allí, hay pared hacia esa dirección")
+  AuxSacarTodasLasDeColor_(auxColorFantasma())
+  Mover(dirección)
+  AuxPoner_DeColor_(auxCodigoParaDirección_(dirección), auxColorFantasma())
+  AuxActuarAntePosibleFin()
+}
+
+procedure AuxComerCoco() {
+  AuxSacarTodasLasDeColor_(auxColorCoco())
+}
+
+/********************************************/
+// GAME OVER
+/********************************************/
+
+procedure AuxActuarAntePosibleFin() {
+  if (auxSeGanó()) {
+    AuxMostrarMensaje_(auxCodigosMensajeVictoria())
+  }
+  elseif (auxSePerdió()) {
+    AuxMostrarMensaje_(auxCodigosMensajeDerrota())
+  }
+}
+
+function auxEsGameOver() {
+    return (auxSeGanó() || auxSePerdió())
+}
+
+function auxSeGanó() {
+    return (auxHayMarcadorFinEnOrigen() || (auxHayFantasma() && auxHayPacman()))
+}
+
+function auxSePerdió() {
+    return (auxHayMarcadorFinEnOrigen() || not auxQuedanCocosEnNivel())
+}
+
+function auxHayMarcadorFinEnOrigen() {
+    AuxIrAlOrigen()
+    return (auxHayMarcadorFin())
+}
+
+
+function auxCodigosMensajeVictoria() {
+    return ([1,2,3,4])
+}
+
+function auxCodigosMensajeDerrota() {
+    return ([11,12,13,14])
+}
+
+procedure AuxMostrarMensaje_(códigos) {
+  VaciarTablero()
+  AuxIrAlCentroParaMensaje()
+  foreach código in códigos {
+    AuxPoner_DeColor_(1, auxColorMensajeBase())
+    AuxPoner_DeColor_(código, auxColorMensaje())
+    Mover(Este)
+  }
+  AuxIrAlOrigen()
+  AuxPoner_DeColor_(1, auxColorMarcadorFinEnOrigenBase())
+  AuxPoner_DeColor_(auxMarcadorFinEnOrigen(), auxColorMarcadorFinEnOrigen())
+}
+
+function auxQuedanCocosEnNivel() {
+    AuxIrInicioDeRecorrido()
+    while (auxHaySiguienteDeRecorrido() && not auxHayCoco()) {
+        AuxIrSiguienteDeRecorrido()
+    }
+    return (auxHayCoco())
+}
+
+
+/********************************************/
+// BUSQUEDA DE CAMINOS
+/********************************************/
+function auxConvieneMoverAl_(dirección) {
+  return (not auxHayParedAl_(dirección) && auxMejorDirecciónParaMoverFantasma() == dirección)
+}
+
+function auxMejorDirecciónParaMoverFantasma()  {
+    camino := auxMejorCaminoDeFantasmaAPacman()
+    return (
+        auxMovimientoParaIrDe_A_(primero(camino), auxSegundo(camino))
+    )
+}
+
+function auxMejorCaminoDeFantasmaAPacman() {
+  return (
+    auxBFS(
+      auxMatrizTablero(),
+      auxCoordenadaFantasma(),
+      auxCoordenadaPacman()
+    )
+  )
+}
+
+function auxBFS(matriz, origen, destino) {
+  visitadas := matriz
+  cola := [ [ origen] ]
+  camino := []
+
+  while ( not esVacía(cola) ) {
+    caminoActual := primero(cola)
+    cola := resto(cola)
+    actual := último(caminoActual)
+
+    if (actual == destino) {
+      camino := caminoActual
+      cola := [] // Finalizar el recorrido
+    } else {
+
+      hayObstaculo := auxValorMatriz_En_(matriz, actual) == 1
+      fueVisitado := auxValorMatriz_En_(visitadas, actual) == 1
+
+      if (/*not hayObstaculo && */ not fueVisitado) {
+        visitadas := auxMatriz_ConValor_En_(visitadas, 1, actual)
+        vecinos := auxCoordenadasVecinasEnMatriz_De_(matriz, actual)
+        // Consideramos solo los vecinos que no sean paredes
+        vecinosValidos := []
+        foreach vecino in vecinos {
+            vecinosValidos := vecinosValidos ++ choose [vecino] when (auxValorMatriz_En_(matriz, vecino) /= 1) [] otherwise
+        }
+        // guardamos todos los caminos posibles
+        nuevosCaminos := []
+        foreach vecino in vecinosValidos {
+            nuevosCaminos := nuevosCaminos ++ [caminoActual ++ [vecino]]
+        }
+        // actualizamos la cola
+        cola := cola ++ nuevosCaminos
+      }
+    }
+  }
+  return ( camino )
+}
+
+function auxMatrizTablero() {
+  tamaño := auxTamañoTablero()
+  matriz := auxMatrizDeFilas_PorColumnas_(filas(tamaño), columnas(tamaño))
+  AuxIrInicioDeRecorrido()
+  coord := auxCoordenada()
+  matriz := auxMatriz_ConValor_En_(
+                                 matriz,
+                                 choose 1 when (auxHayPared()) 0 otherwise,
+                                 coord
+            )
+  while (auxHaySiguienteDeRecorrido()) {
+    coord := auxCoordenada()
+    matriz := auxMatriz_ConValor_En_(
+                                 matriz,
+                                 choose 1 when (auxHayPared()) 0 otherwise,
+                                 coord
+              )
+    AuxIrSiguienteDeRecorrido()
+  }
+  return (matriz)
+}
+
+function auxMovimientoParaIrDe_A_(coord1, coord2) {
+  // Las coordenadas deben ser vecinas
+  return (
+    choose
+      Norte when ( fila(coord1) < fila(coord2) )
+        Sur when ( fila(coord1) > fila(coord2) )
+       Este when ( columna(coord1) < columna(coord2) )
+      Oeste when ( columna(coord1) > columna(coord2) )
+      boom("Las coordenadas no son vecinas") otherwise
+  )
+}
+
+/********************************************/
+// POSICIONAMIENTO DEL CABEZAL
+/********************************************/
+
+procedure AuxIrAlOrigen() {
+    AuxIrACoordenada_(Coord(fila <- 0, columna <- 0))
+}
+
+procedure AuxIrAPacman() {
+  AuxIrInicioDeRecorrido()
+  while (not auxHayPacman()) {
+    AuxIrSiguienteDeRecorrido()
+  }
+}
+
+procedure AuxIrAFantasma() {
+  AuxIrInicioDeRecorrido()
+  while (not auxHayFantasma()) {
+    AuxIrSiguienteDeRecorrido()
+  }
+}
+
+procedure AuxIrAlCentroParaMensaje() {
+    coord := auxCoordenadaCentral()
+    AuxIrACoordenada_(coord)
+    Mover(Oeste)
+    Mover(Oeste)
+}
+
+function auxCoordenadaPacman() {
+  AuxIrAPacman()
+  return (auxCoordenada())
+}
+
+function auxCoordenadaFantasma() {
+  AuxIrAFantasma()
+  return (auxCoordenada())
+}
+
+/********************************************/
+// SENSORES
+/********************************************/
+
+function auxHayPacmanAl_(dirección) {
+  return (puedeMover(dirección) && auxTienePacmanAl_(dirección))
+}
+
+function auxTienePacmanAl_(dirección) {
+  Mover(dirección)
+  return (auxHayPacman())
+}
+
+function auxHayParedAl_(dirección) {
+  return (puedeMover(dirección) && auxTieneParedAl_(dirección))
+}
+
+function auxTieneParedAl_(dirección) {
+  Mover(dirección)
+  return (auxHayPared())
+}
+
+function auxHayFantasma() {
+  return (
+    auxEstá_Entre_Y_(
+      nroBolitas(auxColorFantasma()),
+      auxMinBolitasFantasma(),
+      auxMaxBolitasFantasma()
+    )
+    ||
+    auxEstá_Entre_Y_(
+      nroBolitas(auxColorFantasma()),
+      auxMinBolitasFantasma() + auxOffsetBolitasFantasma(),
+      auxMaxBolitasFantasma() + auxOffsetBolitasFantasma()
+    )
+  )
+}
+
+function auxHayPacman() {
+  return (
+    auxEstá_Entre_Y_(
+      nroBolitas(auxColorPacman()),
+      auxMinBolitasPacman(),
+      auxMaxBolitasPacman()
+    )
+  )
+}
+
+function auxDirecciónALaQueApuntaPacman() {
+  return (
+    auxDirecciónParaCódigo_(nroBolitas(auxColorPacman()))
+  )
+}
+
+function auxHayCoco() {
+  return (hayBolitas(auxColorCoco()))
+}
+
+function auxHayPared() {
+  return (hayBolitas(auxColorPared()))
+}
+
+function auxHayMarcadorFin() {
+    return (
+        nroBolitas(auxColorMarcadorFinEnOrigenBase()) == 1
+        &&
+        nroBolitas(auxColorMarcadorFinEnOrigen()) == auxMarcadorFinEnOrigen()
+    )
+}
+
+/********************************************/
+// REPRESENTACIÓN
+/********************************************/
+
+function auxColorFantasma() {
+  return (Verde)
+}
+
+function auxMinBolitasFantasma() {
+  return (1)
+}
+
+function auxMaxBolitasFantasma() {
+  return (4)
+}
+
+function auxOffsetBolitasFantasma() {
+  return (10)
+}
+
+function auxColorPacman() {
+  return (Azul)
+}
+
+function auxMinBolitasPacman() {
+  return (1)
+}
+
+function auxMaxBolitasPacman() {
+  return (4)
+}
+
+function auxColorCoco() {
+  return (Negro)
+}
+
+function auxColorPared() {
+  return (Rojo)
+}
+
+function auxColorMensajeBase() {
+  return (Azul)
+}
+
+function auxColorMensaje() {
+  return (Rojo)
+}
+
+function auxColorMarcadorFinEnOrigenBase() {
+  return (Azul)
+}
+
+function auxColorMarcadorFinEnOrigen() {
+  return (Rojo)
+}
+
+function auxMarcadorFinEnOrigen() {
+  return (100)
+}
+
+function auxCodigoParaDirección_(dirección) {
+  return (
+    choose
+      1 when (dirección == Norte)
+      2 when (dirección == Este)
+      3 when (dirección == Sur)
+      4 otherwise
+  )
+}
+
+function auxDirecciónParaCódigo_(código) {
+  return (
+    choose
+      Norte when (código == 1)
+      Este  when (código == 2)
+      Sur   when (código == 3)
+      Oeste otherwise
+  )
+}
+
+// ************************************************ //
+// ****************** BIBLIOTECA ****************** //
+// ************************************************ //
+
+/********************************************/
+// GENERALES
+/********************************************/
+
+procedure AuxAssert(condición, mensajeDeError) {
+  if (not condición) {
+    BOOM(mensajeDeError)
+  }
+}
+
+function auxEstá_Entre_Y_(valor, min, max) {
+  return (valor >= min && valor <= max)
+}
+
+/********************************************/
+// COORDENADAS Y TABLERO
+/********************************************/
+
+type TamañoTablero is record {
+    field filas    // Número
+    field columnas // Número
+}
+
+type Coord is record {
+    field fila    // Número
+    field columna // Número
+}
+
+function auxTamañoTablero() {
+  IrAlBorde(Norte)
+  IrAlBorde(Este)
+  coord := auxCoordenada()
+  return (
+    TamañoTablero(
+        filas <- fila(coord) + 1,
+        columnas <- columna(coord) + 1
+    )
+  )
+}
+
+function auxCoordenada() {
+  return (
+    Coord(
+      fila <- auxDistanciaAlBorde_(Sur),
+      columna <- auxDistanciaAlBorde_(Oeste)
+    )
+  )
+}
+
+function auxCoordenadaCentral() {
+  tamaño := auxTamañoTablero()
+  return (
+    Coord(
+      fila <- filas(tamaño) div 2,
+      columna <- columnas(tamaño) div 2
+    )
+  )
+}
+
+function auxDistanciaAlBorde_(dir) {
+  coord := 0
+  while (puedeMover(dir)) {
+    coord := coord + 1
+    Mover(dir)
+  }
+  return (coord)
+}
+
+procedure AuxIrACoordenada_(coord) {
+  IrAlBorde(Oeste)
+  IrAlBorde(Sur)
+  AuxMover_DeColor_(columna(coord), Este)
+  AuxMover_DeColor_(fila(coord), Norte)
+}
+
+
+function auxMatrizDeFilas_PorColumnas_(filas, columnas) {
+  matriz := []
+  repeat (filas) {
+    fila := []
+    repeat (columnas) {
+      fila := fila ++ [0]
+    }
+    matriz := matriz ++ [fila]
+  }
+  return (matriz)
+}
+
+function auxValorMatriz_En_(matriz, coord) {
+  copiaMatriz := matriz
+  repeat (fila(coord)) { copiaMatriz := resto(copiaMatriz) }
+  filaDeseada := primero(copiaMatriz)
+  repeat (columna(coord)) { filaDeseada := resto(filaDeseada) }
+  return (primero(filaDeseada))
+}
+
+function auxMatriz_ConValor_En_(matriz, valor, coord) {
+  nuevaMatriz := []
+  copiaMatriz := matriz
+  repeat (fila(coord)) {
+    nuevaMatriz := nuevaMatriz ++ [primero(copiaMatriz)]
+    copiaMatriz := resto(copiaMatriz)
+  }
+  filaDeseada := primero(copiaMatriz)
+  copiaMatriz := resto(copiaMatriz)
+  nuevaFila := []
+  repeat (columna(coord)) {
+    nuevaFila := nuevaFila ++ [primero(filaDeseada)]
+    filaDeseada := resto(filaDeseada)
+  }
+  filaDeseada := resto(filaDeseada)
+  nuevaFila := nuevaFila ++ [valor] ++ filaDeseada
+  nuevaMatriz := nuevaMatriz ++ [nuevaFila] ++ copiaMatriz
+  return (nuevaMatriz)
+}
+
+function auxCoordenadasVecinasEnMatriz_De_(matriz, coord) {
+    vecinas := []
+    totalFilas := auxLongitudDe_(matriz)
+    totalColumnas := auxLongitudDe_(primero(matriz))
+
+    if (fila(coord) > 0) {
+        vecinas := vecinas ++ [Coord(fila <- fila(coord) - 1, columna <- columna(coord))]
+    }
+    if (columna(coord) > 0) {
+        vecinas := vecinas ++ [Coord(fila <- fila(coord), columna <- columna(coord) - 1)]
+    }
+    if (fila(coord) < totalFilas - 1) {
+        vecinas := vecinas ++ [Coord(fila <- fila(coord) + 1, columna <- columna(coord))]
+    }
+    if (fila(coord) < totalColumnas - 1) {
+        vecinas := vecinas ++ [Coord(fila <- fila(coord), columna <- columna(coord) + 1)]
+    }
+    return (vecinas)
+}
+
+/********************************************/
+// LISTAS
+/********************************************/
+
+function auxSegundo(lista) {
+    return (primero(resto(lista)))
+}
+
+function auxLongitudDe_(lista) {
+    longitudAlMomento := 0
+    foreach elemento in lista {
+        longitudAlMomento := longitudAlMomento + 1
+    }
+    return (longitudAlMomento)
+}
+
+/********************************************/
+// RECORRIDOS DE TABLERO
+/********************************************/
+
+procedure AuxIrInicioDeRecorrido() {
+  IrAlBorde(Sur)
+  IrAlBorde(Oeste)
+}
+
+function auxHaySiguienteDeRecorrido() {
+  return (puedeMover(Norte) || puedeMover(Este))
+}
+
+procedure AuxIrSiguienteDeRecorrido() {
+  if (puedeMover(Este)) {
+    Mover(Este)
+  } else {
+    IrAlBorde(Oeste)
+    Mover(Norte)
+  }
+}
+
+/********************************************/
+// MOVER Y SACAR MUCHAS
+/********************************************/
+
+procedure AuxSacarTodasLasDeColor_(color) {
+  AuxSacar_DeColor_(nroBolitas(color), color)
+}
+
+procedure AuxMover_DeColor_(cantidad, direcciòn) {
+  repeat (cantidad) {
+    Mover(direcciòn)
+  }
+}
+
+procedure AuxPoner_DeColor_(cantidad, color) {
+  repeat (cantidad) {
+    Poner(color)
+  }
+}
+
+procedure AuxSacar_DeColor_(cantidad, color) {
+  repeat (cantidad) {
+    Sacar(color)
+  }
+}

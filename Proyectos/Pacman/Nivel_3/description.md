@@ -1,0 +1,3 @@
+# Pac-Man - Nivel 3
+
+Wow, esta vez el mapa es simple, pero mucho más largo. Me pregunto si habrá alguna forma de llegar hasta Pac-Man sin poner 12 bloques...

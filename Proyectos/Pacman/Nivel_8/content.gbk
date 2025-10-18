@@ -1,0 +1,80 @@
+<xml xmlns="http://www.w3.org/1999/xhtml">
+    <variables></variables>
+    <block type="Program" id="7o)~WXA.I)+|S_V[yf`S" deletable="false" x="120" y="50">
+        <mutation timestamp="1760496006814"></mutation>
+        <statement name="program">
+            <shadow type="ComandoCompletar" id="HVUc-HAAQdDXMVaJa]4R"></shadow>
+        </statement>
+    </block>
+    <block type="procedures_defnoreturnnoparams" id="5b*,=wN7Zucvarbb~!n(" x="120" y="200">
+        <field name="NAME">Avanzar al fantasma hacia PacMan</field>
+        <statement name="STACK">
+            <block type="AlternativaCompleta" id="*z;R!?FAe)#WE]wAZ!4;">
+                <mutation elseif="2" else="1"></mutation>
+                <value name="condicion">
+                    <block type="convieneMoverAl_" id="d*nMz8;Qve|4]Z7nu`[3">
+                        <value name="arg1">
+                            <block type="DireccionSelector" id="vh]Ju(A|40tJQzYuHsqk">
+                                <field name="DireccionDropdown">Norte</field>
+                            </block>
+                        </value>
+                    </block>
+                </value>
+                <statement name="block1">
+                    <block type="MoverFantasmaAl_" id="aQA;*,C.sWF0Ti7M(z5-">
+                        <value name="arg1">
+                            <block type="DireccionSelector" id="YEx:YK%j=mj=Rxta[*1S">
+                                <field name="DireccionDropdown">Norte</field>
+                            </block>
+                        </value>
+                    </block>
+                </statement>
+                <value name="IF1">
+                    <block type="convieneMoverAl_" id="E`*7^nQ~6ganlGogV^!(">
+                        <value name="arg1">
+                            <block type="DireccionSelector" id="%aP2(cPvj%JcWQ`:*x3r">
+                                <field name="DireccionDropdown">Este</field>
+                            </block>
+                        </value>
+                    </block>
+                </value>
+                <statement name="DO1">
+                    <block type="MoverFantasmaAl_" id="]J{h[()B50(){scFy0VM">
+                        <value name="arg1">
+                            <block type="DireccionSelector" id="zQ^Nf*J2JQ(vYOqYZ2Gq">
+                                <field name="DireccionDropdown">Este</field>
+                            </block>
+                        </value>
+                    </block>
+                </statement>
+                <value name="IF2">
+                    <block type="convieneMoverAl_" id="[m)=)9dH:;Vk^*[+%Syw">
+                        <value name="arg1">
+                            <block type="DireccionSelector" id="Tz7:Y{`k$jl$-%Wr8^,v">
+                                <field name="DireccionDropdown">Sur</field>
+                            </block>
+                        </value>
+                    </block>
+                </value>
+                <statement name="DO2">
+                    <block type="MoverFantasmaAl_" id="%cKC:9Gw(++:vGPY1FQ~">
+                        <value name="arg1">
+                            <block type="DireccionSelector" id="1k1gU!bu)|CZq:i]~CLa">
+                                <field name="DireccionDropdown">Sur</field>
+                            </block>
+                        </value>
+                    </block>
+                </statement>
+                <statement name="block2">
+                    <block type="MoverFantasmaAl_" id="`i6s5GQk=5k#l$+jMClb">
+                        <value name="arg1">
+                            <block type="DireccionSelector" id="sh8;cPlg,vUNaj3A|7P5">
+                                <field name="DireccionDropdown">Oeste</field>
+                            </block>
+                        </value>
+                    </block>
+                </statement>
+            </block>
+        </statement>
+    </block>
+</xml>

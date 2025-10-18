@@ -1,0 +1,66 @@
+GBB/1.0
+size 15 15
+cell  6  0 Rojo  21
+cell  7  0 Rojo  2
+cell  8  0 Rojo  24
+cell  6  1 Rojo  1
+cell  8  1 Rojo  1
+cell  6  2 Rojo  1
+cell  8  2 Rojo  1
+cell  6  3 Rojo  1
+cell  8  3 Rojo  1
+cell  6  4 Rojo  1
+cell  8  4 Rojo  1
+cell  6  5 Rojo  1
+cell  8  5 Rojo  1
+cell  0  6 Rojo  21
+cell  1  6 Rojo  2
+cell  2  6 Rojo  2
+cell  3  6 Rojo  2
+cell  4  6 Rojo  2
+cell  5  6 Rojo  2
+cell  6  6 Rojo  23
+cell  8  6 Rojo  22
+cell  9  6 Rojo  2
+cell 10  6 Rojo  2
+cell 11  6 Rojo  2
+cell 12  6 Rojo  2
+cell 13  6 Rojo  2
+cell 14  6 Rojo  24
+cell  0  7 Rojo  1
+cell 14  7 Rojo  1
+cell  0  8 Rojo  22
+cell  1  8 Rojo  2
+cell  2  8 Rojo  2
+cell  3  8 Rojo  2
+cell  4  8 Rojo  2
+cell  5  8 Rojo  2
+cell  6  8 Rojo  24
+cell  8  8 Rojo  21
+cell  9  8 Rojo  2
+cell 10  8 Rojo  2
+cell 11  8 Rojo  2
+cell 12  8 Rojo  2
+cell 13  8 Rojo  2
+cell 14  8 Rojo  23
+cell  6  9 Rojo  1
+cell  8  9 Rojo  1
+cell  6 10 Rojo  1
+cell  8 10 Rojo  1
+cell  6 11 Rojo  1
+cell  8 11 Rojo  1
+cell  6 12 Rojo  1
+cell  8 12 Rojo  1
+cell  6 13 Rojo  1
+cell  8 13 Rojo  1
+cell  6 14 Rojo  22
+cell  7 14 Rojo  2
+cell  8 14 Rojo  23
+
+cell 12  7 Negro 1
+
+cell 13  7 Azul  4
+
+cell  7  7 Verde 1
+
+head  7  7

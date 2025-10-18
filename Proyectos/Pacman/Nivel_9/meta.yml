@@ -1,0 +1,52 @@
+name: Pac-Man - Nivel 9
+execution_speed:
+  active: low
+  user_permissions:
+    can_change_speed: false
+library:
+  visible: false
+source:
+  visible: true
+  percentage: 0.6
+initialDescription: true
+link: ''
+board:
+  active: 1
+  initial_board_source: random
+  visible_edition: false
+  collapse_toolbox: true
+  user_permissions:
+    can_change_initial_board: false
+    can_change_initial_board_source: false
+    can_edit_board: false
+    can_view_size_section: false
+    can_view_attire_section: false
+attire:
+  active: Pacman
+  user_permissions:
+    can_toggle_visibility: false
+  visible: true
+blocks:
+  defaultToolbox: |
+    <category name="COMANDOS"></category>
+      <category name="Procedimientos primitivos"></category>
+      <category name="Mis procedimientos" custom="PROCEDURE_CALLS"></category>
+      <category name="Repeticiones">
+        <block type="RepeticionSimple"></block>
+        <block type="RepeticionCondicional"></block>
+      </category>
+      <category name="Alternativas">
+        <block type="AlternativaCompleta"></block>
+      </category>
+    <category name="EXPRESIONES"></category>
+      <category name="Funciones primitivas"></category>
+      <category name="Valores literales">
+        <block type="math_number"></block>
+        <block type="DireccionSelector"></block>
+      </category>
+    <category name="DEFINICIONES"></category>
+      <category name="Procedimientos">
+        <block type="procedures_defnoreturnnoparams"></block>
+      </category>
+  disabled: []
+  visible: []

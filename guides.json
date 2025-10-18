@@ -1,0 +1,33 @@
+[
+  { "name": "Pacman"       , "repo": "gobstones/curso-InPr-UNQ",
+    "homeLink": "http://www.gobstones.org/bibliografia/Libros/BasesConceptualesProg.pdf",
+    "exercises": [
+      { "id": "1",    "name": "Nivel 1",
+        "path": "Proyectos/Pacman/Nivel_1"
+      }
+    , { "id": "2",    "name": "Nivel 2",
+        "path": "Proyectos/Pacman/Nivel_2"
+      }
+    , { "id": "3",    "name": "Nivel 3",
+        "path": "Proyectos/Pacman/Nivel_3"
+      }
+    , { "id": "4",    "name": "Nivel 4",
+        "path": "Proyectos/Pacman/Nivel_4"
+      }
+    , { "id": "5",    "name": "Nivel 5",
+        "path": "Proyectos/Pacman/Nivel_5"
+      }
+    , { "id": "6",    "name": "Nivel 6",
+        "path": "Proyectos/Pacman/Nivel_6"
+      }
+    , { "id": "7",    "name": "Nivel 7",
+        "path": "Proyectos/Pacman/Nivel_7"
+      }
+    , { "id": "8",    "name": "Nivel 8",
+        "path": "Proyectos/Pacman/Nivel_8"
+      }
+    , { "id": "9",    "name": "Nivel 9",
+        "path": "Proyectos/Pacman/Nivel_9"
+      }
+   ] }
+]

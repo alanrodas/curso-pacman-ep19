@@ -1,0 +1,47 @@
+<xml xmlns="http://www.w3.org/1999/xhtml">
+    <variables></variables>
+    <block type="Program" id="XARHRNlNK^WqTw(5AE}(" deletable="false" x="120" y="50">
+        <mutation timestamp="1760493468731"></mutation>
+        <statement name="program">
+            <block type="RepeticionSimple" id="JZ_tVXg_KbHllfsI(yV`">
+                <value name="count">
+                    <block type="math_number" id="(F}j50XyEzZz]QGR*,#W">
+                        <field name="NUM">6</field>
+                    </block>
+                </value>
+                <statement name="block">
+                    <shadow type="ComandoCompletar" id="$,a2vgPp`Z3a8qT*0yd?"></shadow>
+                </statement>
+            </block>
+        </statement>
+    </block>
+    <block type="procedures_defnoreturnnoparams" id="dEFC??AaohJl*X=`juw+" x="120" y="200">
+        <field name="NAME">Avanzar al fantasma hacia PacMan</field>
+        <statement name="STACK">
+            <block type="AlternativaCompleta" id="T;)K^;*3U(im,fNN~J4k">
+                <mutation elseif="2" else="1"></mutation>
+                <value name="condicion">
+                    <shadow type="ExpresionCompletar" id="B=T0%*7w{gWuL2WUbuQ("></shadow>
+                </value>
+                <statement name="block1">
+                    <shadow type="ComandoCompletar" id="*~9uF9=Fbj_pvW7J7b`["></shadow>
+                </statement>
+                <value name="IF1">
+                    <shadow type="ExpresionCompletar" id="j8X{,Ka)gj,NMtbgH2q)"></shadow>
+                </value>
+                <statement name="DO1">
+                    <shadow type="ComandoCompletar" id="qo=AGjN!aiui}MkIT|$="></shadow>
+                </statement>
+                <value name="IF2">
+                    <shadow type="ExpresionCompletar" id="iI;C9-^CouB}SqcZ-KbJ"></shadow>
+                </value>
+                <statement name="DO2">
+                    <shadow type="ComandoCompletar" id="_;]`P!CGDs1x0`{f7k[1"></shadow>
+                </statement>
+                <statement name="block2">
+                    <shadow type="ComandoCompletar" id=".^vWZbaK#85QzL.pI!p2"></shadow>
+                </statement>
+            </block>
+        </statement>
+    </block>
+</xml>
